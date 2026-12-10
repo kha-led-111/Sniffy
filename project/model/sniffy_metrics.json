@@ -1,0 +1,391 @@
+{
+  "source_sha256": "7bbf5deaab4c94746b344cee7bfec493f69b7d624ea63f35fabcd3c4a4e6eb7d",
+  "source_rows": 62630,
+  "real_rows": 31892,
+  "synthetic_rows": 64560,
+  "independent_groups": 3,
+  "synthetic_replays": 108,
+  "synthetic_minute_eval": {
+    "drop": {
+      "per_fold": [
+        {
+          "held": "A",
+          "threshold": 0.05133945977208871,
+          "inner_safe_alarm_rate": 0.04501607717041801,
+          "mins": 258,
+          "macro_f1": 0.5461457896941768,
+          "safe_min": 163,
+          "safe_alarm_min": 0,
+          "alarm_min_per_safe_hour": 0.0,
+          "nuisance_escalation_rate": 0.30303030303030304,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 0.7,
+          "fire_exact_recall": 0.4444444444444444
+        },
+        {
+          "held": "B",
+          "threshold": 0.020424547612448447,
+          "inner_safe_alarm_rate": 0.037037037037037035,
+          "mins": 237,
+          "macro_f1": 0.3939029403019013,
+          "safe_min": 150,
+          "safe_alarm_min": 8,
+          "alarm_min_per_safe_hour": 3.2,
+          "nuisance_escalation_rate": 0.8620689655172413,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 1.0,
+          "fire_exact_recall": 0.06666666666666667
+        },
+        {
+          "held": "C",
+          "threshold": 0.02809812900337536,
+          "inner_safe_alarm_rate": 0.04472843450479233,
+          "mins": 257,
+          "macro_f1": 0.3374909877433309,
+          "safe_min": 161,
+          "safe_alarm_min": 38,
+          "alarm_min_per_safe_hour": 14.161490683229815,
+          "nuisance_escalation_rate": 0.972972972972973,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 0.05555555555555555,
+          "fire_exact_recall": 1.0
+        }
+      ],
+      "pooled": {
+        "mins": 752,
+        "macro_f1": 0.44280181257873047,
+        "safe_min": 474,
+        "safe_alarm_min": 46,
+        "alarm_min_per_safe_hour": 5.822784810126582,
+        "nuisance_escalation_rate": 0.7171717171717171,
+        "prefire_alarm_recall": 1.0,
+        "fire_alarm_recall": 1.0,
+        "prefire_exact_recall": 0.5964912280701754,
+        "fire_exact_recall": 0.52
+      },
+      "confusion": [
+        [
+          428,
+          0,
+          44,
+          2
+        ],
+        [
+          19,
+          17,
+          108,
+          27
+        ],
+        [
+          0,
+          0,
+          34,
+          23
+        ],
+        [
+          0,
+          0,
+          24,
+          26
+        ]
+      ]
+    },
+    "raw": {
+      "per_fold": [
+        {
+          "held": "A",
+          "threshold": 0.06453716725140558,
+          "inner_safe_alarm_rate": 0.04501607717041801,
+          "mins": 258,
+          "macro_f1": 0.5233861602061204,
+          "safe_min": 163,
+          "safe_alarm_min": 0,
+          "alarm_min_per_safe_hour": 0.0,
+          "nuisance_escalation_rate": 0.3333333333333333,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 0.75,
+          "fire_exact_recall": 0.3333333333333333
+        },
+        {
+          "held": "B",
+          "threshold": 0.05329007699031989,
+          "inner_safe_alarm_rate": 0.037037037037037035,
+          "mins": 237,
+          "macro_f1": 0.49129417085363675,
+          "safe_min": 150,
+          "safe_alarm_min": 0,
+          "alarm_min_per_safe_hour": 0.0,
+          "nuisance_escalation_rate": 0.5862068965517241,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 0.8421052631578947,
+          "fire_exact_recall": 0.2
+        },
+        {
+          "held": "C",
+          "threshold": 0.04179011443339804,
+          "inner_safe_alarm_rate": 0.04792332268370607,
+          "mins": 257,
+          "macro_f1": 0.37843468468468466,
+          "safe_min": 161,
+          "safe_alarm_min": 26,
+          "alarm_min_per_safe_hour": 9.68944099378882,
+          "nuisance_escalation_rate": 0.972972972972973,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 0.1111111111111111,
+          "fire_exact_recall": 1.0
+        }
+      ],
+      "pooled": {
+        "mins": 752,
+        "macro_f1": 0.47574948173508036,
+        "safe_min": 474,
+        "safe_alarm_min": 26,
+        "alarm_min_per_safe_hour": 3.2911392405063293,
+        "nuisance_escalation_rate": 0.6464646464646465,
+        "prefire_alarm_recall": 1.0,
+        "fire_alarm_recall": 1.0,
+        "prefire_exact_recall": 0.5789473684210527,
+        "fire_exact_recall": 0.52
+      },
+      "confusion": [
+        [
+          439,
+          9,
+          25,
+          1
+        ],
+        [
+          20,
+          25,
+          113,
+          13
+        ],
+        [
+          0,
+          0,
+          33,
+          24
+        ],
+        [
+          0,
+          0,
+          24,
+          26
+        ]
+      ]
+    },
+    "relative": {
+      "per_fold": [
+        {
+          "held": "A",
+          "threshold": 0.06312451547196928,
+          "inner_safe_alarm_rate": 0.04501607717041801,
+          "mins": 258,
+          "macro_f1": 0.5846926657037393,
+          "safe_min": 163,
+          "safe_alarm_min": 0,
+          "alarm_min_per_safe_hour": 0.0,
+          "nuisance_escalation_rate": 0.18181818181818182,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 0.7,
+          "fire_exact_recall": 0.4444444444444444
+        },
+        {
+          "held": "B",
+          "threshold": 0.05703104461033658,
+          "inner_safe_alarm_rate": 0.04938271604938271,
+          "mins": 237,
+          "macro_f1": 0.41325103894737114,
+          "safe_min": 150,
+          "safe_alarm_min": 0,
+          "alarm_min_per_safe_hour": 0.0,
+          "nuisance_escalation_rate": 0.6551724137931034,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 1.0,
+          "fire_exact_recall": 0.0
+        },
+        {
+          "held": "C",
+          "threshold": 0.039402689026987535,
+          "inner_safe_alarm_rate": 0.04792332268370607,
+          "mins": 257,
+          "macro_f1": 0.3420633392031697,
+          "safe_min": 161,
+          "safe_alarm_min": 27,
+          "alarm_min_per_safe_hour": 10.062111801242237,
+          "nuisance_escalation_rate": 0.972972972972973,
+          "prefire_alarm_recall": 1.0,
+          "fire_alarm_recall": 1.0,
+          "prefire_exact_recall": 0.05555555555555555,
+          "fire_exact_recall": 1.0
+        }
+      ],
+      "pooled": {
+        "mins": 752,
+        "macro_f1": 0.4733719601200804,
+        "safe_min": 474,
+        "safe_alarm_min": 27,
+        "alarm_min_per_safe_hour": 3.4177215189873418,
+        "nuisance_escalation_rate": 0.6161616161616161,
+        "prefire_alarm_recall": 1.0,
+        "fire_alarm_recall": 1.0,
+        "prefire_exact_recall": 0.5964912280701754,
+        "fire_exact_recall": 0.5
+      },
+      "confusion": [
+        [
+          438,
+          9,
+          25,
+          2
+        ],
+        [
+          19,
+          28,
+          99,
+          25
+        ],
+        [
+          0,
+          0,
+          34,
+          23
+        ],
+        [
+          0,
+          0,
+          25,
+          25
+        ]
+      ]
+    }
+  },
+  "scripted_lead": {
+    "episodes": 36,
+    "with_prefire_alarm": 36,
+    "median_scripted_lead_min": 2.0
+  },
+  "real_minute_binary_eval": [
+    {
+      "held": "A",
+      "original_alarm_on_minutes": 0,
+      "original_alarm_off_minutes": 92,
+      "macro_f1_binary": null,
+      "auc": null,
+      "recall_on": null,
+      "alarm_minutes_per_original_off_hour": 21.52173913043478
+    },
+    {
+      "held": "B",
+      "original_alarm_on_minutes": 363,
+      "original_alarm_off_minutes": 50,
+      "macro_f1_binary": 0.1079913606911447,
+      "auc": 0.5838842975206613,
+      "recall_on": 0.0,
+      "alarm_minutes_per_original_off_hour": 0.0
+    },
+    {
+      "held": "C",
+      "original_alarm_on_minutes": 16,
+      "original_alarm_off_minutes": 0,
+      "macro_f1_binary": null,
+      "auc": null,
+      "recall_on": 0.0,
+      "alarm_minutes_per_original_off_hour": null
+    }
+  ],
+  "legacy_row_diagnostics": {
+    "random_row_split": 1.0,
+    "held_B_deduplicated": 0.10948016611771445,
+    "duplicate_1_to_2": {
+      "drop": 1.0,
+      "raw": 0.8719161565081912,
+      "relative": 0.8719161565081912
+    }
+  },
+  "scenario_model_on_original_proxy": [
+    {
+      "held": "A",
+      "original_off_minutes": 92,
+      "original_on_minutes": 0,
+      "alarm_minutes_on_original_off": 55,
+      "alarm_minutes_on_original_on": 0,
+      "agreement_on_recall": null,
+      "alarm_minutes_per_original_off_hour": 35.869565217391305
+    },
+    {
+      "held": "B",
+      "original_off_minutes": 50,
+      "original_on_minutes": 363,
+      "alarm_minutes_on_original_off": 43,
+      "alarm_minutes_on_original_on": 363,
+      "agreement_on_recall": 1.0,
+      "alarm_minutes_per_original_off_hour": 51.6
+    },
+    {
+      "held": "C",
+      "original_off_minutes": 0,
+      "original_on_minutes": 16,
+      "alarm_minutes_on_original_off": 0,
+      "alarm_minutes_on_original_on": 12,
+      "agreement_on_recall": 0.75,
+      "alarm_minutes_per_original_off_hour": null
+    }
+  ],
+  "served_threshold": 0.03601196162844949,
+  "synthetic_clip_audit": [
+    {
+      "group": "A",
+      "scenario": "joint_ramp",
+      "fraction": 0.034977777777777774
+    },
+    {
+      "group": "A",
+      "scenario": "no_event",
+      "fraction": 0.039754098360655736
+    },
+    {
+      "group": "A",
+      "scenario": "single_channel_nuisance",
+      "fraction": 0.02516339869281046
+    },
+    {
+      "group": "B",
+      "scenario": "joint_ramp",
+      "fraction": 0.02357487922705314
+    },
+    {
+      "group": "B",
+      "scenario": "no_event",
+      "fraction": 0.02170433145009416
+    },
+    {
+      "group": "B",
+      "scenario": "single_channel_nuisance",
+      "fraction": 0.025744047619047618
+    },
+    {
+      "group": "C",
+      "scenario": "joint_ramp",
+      "fraction": 0.05088702147525677
+    },
+    {
+      "group": "C",
+      "scenario": "no_event",
+      "fraction": 0.06359530261969286
+    },
+    {
+      "group": "C",
+      "scenario": "single_channel_nuisance",
+      "fraction": 0.0530713640469738
+    }
+  ]
+}

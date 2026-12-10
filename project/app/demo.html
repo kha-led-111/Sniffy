@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sniffy | Defense demo</title>
+<style>
+:root{color-scheme:light;--ink:#251f21;--muted:#585254;--line:#eae9ea;--bg:#f4efec;--accent:#285f52;--pale:#e7f2ed;--fire:#a32638}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:wait;opacity:.55}button,input,select,summary{min-height:44px}button,select,input{background:white;border:1px solid #9d9598;border-radius:7px;padding:8px 12px}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}a{color:var(--accent);font-weight:600}main{max-width:1000px;margin:auto;padding:28px 18px 44px}header p,.muted{color:var(--muted)}header p{margin:6px 0 18px}h1{font-size:clamp(32px,5vw,45px);letter-spacing:-.04em;line-height:1.1;margin:4px 0}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 12px}.eyebrow{font-size:13px;font-weight:700;color:var(--accent)}.notice{padding:12px 16px;background:#fff;border-radius:9px;margin-bottom:16px}.notice strong{display:block}.pane{background:white;border-radius:15px;padding:20px;min-width:0}.layout{display:grid;gap:16px}.toolbar{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.toolbar label{flex:1 1 13rem}.toolbar select{width:100%;max-width:100%}label{display:block;font-weight:600;font-size:14px}label span{font-weight:400;color:var(--muted)}input{width:100%;margin-top:5px;min-width:0}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:11px}.compat{margin:.5rem 0 1rem;border-bottom:1px solid var(--line)}.compat summary{display:list-item;padding:12px 0;font-weight:600}.compat .inputs{padding-bottom:10px}.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}.controls{display:flex;flex-wrap:wrap;gap:8px}.small{font-size:13px}.statusline{color:var(--accent);font-weight:650;margin-top:12px;min-height:25px}.statusline.error{color:var(--fire)}.card-head{border-bottom:1px solid var(--line);margin-bottom:13px;padding-bottom:4px}.stage{display:inline-block;font-size:clamp(28px,5vw,43px);font-weight:700;letter-spacing:-.035em;line-height:1.15;border-radius:10px;margin:4px 0 8px;padding:4px 11px;background:var(--pale);color:var(--accent)}.stage[data-kind="3"],.stage[data-kind="2"]{color:var(--fire);background:#f9ecee}.stage[data-kind="none"]{color:var(--muted);background:#f4efec}.stage[data-kind="1"]{background:#f8f0dd;color:#6a4b15}.row{display:grid;grid-template-columns:5rem 1fr 3rem;gap:.5rem;align-items:center;margin:8px 0}.bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{height:100%;display:block;background:var(--accent)}.value{text-align:right;font-variant-numeric:tabular-nums}.history{border-top:1px solid var(--line);padding-top:12px;margin:14px 0 0}.history h3{font-size:14px;margin:0 0 6px}.history ul{padding-left:18px;margin:0}.history li{padding:2px 0}.warn{color:var(--fire);font-weight:600}.bottom{margin-top:15px}.links{display:flex;flex-wrap:wrap;gap:14px}.links a{padding:7px 0}@media(min-width:760px){main{padding:42px 24px}.layout{grid-template-columns:1.25fr 1fr;align-items:start}.pane{padding:25px}}@media(max-width:380px){main{padding-inline:12px}.pane{padding:16px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Academic prototype</div><h1>Sniffy defense demo</h1><p>Enter sensor readings and see the model's decision for one illustrative minute.</p></header>
+<aside class="notice"><strong>Simulation only. Do not use as a fire alarm.</strong> The model was trained on synthetic replays adapted from recorded sensor data. Its scores are not real fire probabilities.</aside>
+<div class="layout">
+<section class="pane" aria-labelledby="in-title"><h2 id="in-title">Sensor readings</h2><p class="small muted">Type your numbers below, or load a saved training replay to step through the stages. Typing a reading represents the same values for all 60 samples in the minute.</p>
+<form id="sensor-form">
+<div class="toolbar"><label for="pick">Training replay examples<select id="pick"><option value="">Select a replay minute</option></select></label><button type="button" id="load" disabled>Load values</button></div>
+<div class="inputs" id="active"></div>
+<details class="compat"><summary>Show 9 other API inputs (not scored)</summary><p class="small muted">Temperature is shown for API-shape compatibility only, not scored. Example temperature values are placeholders. Enter 0 to 50 °C.</p><div class="inputs" id="other"></div></details>
+<div class="controls"><button class="primary" id="predict" type="submit" disabled>Run demo minute</button><button class="primary" id="step" type="button" disabled>Run next replay minute</button></div>
+<div class="controls bottom"><button type="button" id="reset" disabled>Reset sample baseline</button><button type="button" id="custom" disabled>Use these values as baseline</button></div>
+<p class="small muted" style="margin-top:9px">Reset restores three sample calibration minutes and clears the history. The custom baseline uses the typed values for all three calibration minutes.</p>
+<div class="statusline small" id="status" role="status" aria-live="polite">Connecting to the local model…</div>
+</form></section>
+<section class="pane" aria-labelledby="out-title"><div class="card-head"><h2 id="out-title">Model output</h2><div class="stage" data-kind="none" id="stage" aria-live="polite">Waiting</div><p class="muted small" id="decision">No minute scored yet.</p><p class="warn small" id="warn" hidden></p></div>
+<p id="gate" class="small muted">The alarm gate uses combined Pre-fire and Fire scores.</p><div id="scores" aria-label="Stage scores"></div>
+<div class="history"><h3>Recent minutes</h3><ul id="history"><li class="muted">No decisions yet</li></ul></div>
+</section>
+</div>
+<footer class="links small bottom"><a href="/docs">API docs</a><a href="/health">Model health</a></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const stages=['Safe','Elevated','Pre-fire','Fire'];
+const nice={'TVOC[ppb]':['TVOC','ppb'],'eCO2[ppm]':['eCO2','ppm'],'PM2.5':['PM2.5',''],'Temperature[C]':['Temperature','°C'],'Humidity[%]':['Humidity','%'],'Pressure[hPa]':['Pressure','hPa']};
+const device = 'defense-' + (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2));
+let presets,ready=false,busy=true,next=0;
+const input=new Map();
+function status(s,error=false){$('status').textContent=s;$('status').classList.toggle('error',error);}
+function refresh(){
+  $('predict').disabled=busy||!ready;
+  $('step').disabled=busy||!ready||next>=presets?.replay.length;
+  $('load').disabled=busy||!ready||!$('pick').value;
+  $('reset').disabled=busy||!presets;
+  $('custom').disabled=busy||!presets;
+  $('pick').disabled=busy||!presets;
+  for(const el of input.values()) el.disabled=busy;
+}
+async function request(path,payload){
+  const options=payload===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};
+  const r=await fetch(path,options);
+  const j=await r.json();
+  if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:`Request failed (HTTP ${r.status}).`);
+  return j;
+}
+async function run(work){
+  if(busy)return;
+  busy=true;refresh();
+  try {await work();}catch(e){status(e.message,true);}finally{busy=false;refresh();}
+}
+function fields(){
+  for(const s of presets.sensors){
+    const isActive=presets.active.includes(s);
+    const [name,units]=nice[s]||[s,''];
+    const label=document.createElement('label');
+    label.textContent=name;
+    if(units){const span=document.createElement('span');span.textContent=` (${units})`;label.append(span);}
+    const el=document.createElement('input');el.type='number';el.step='any';el.required=true;el.inputMode='decimal';el.name=s;
+    if(isActive)el.min='0';
+    if(s==='Temperature[C]'){el.min='0';el.max='50';el.value='22';el.title='Enter a value from 0 to 50 °C.';}
+    label.append(el);(isActive?$('active'):$('other')).append(label);input.set(s,el);
+  }
+  for(const [i,r] of presets.replay.entries()){
+    const op=document.createElement('option');op.value=String(i+1);op.textContent=`Minute ${i+1} · scripted ${r.stage}`;$('pick').append(op);
+  }
+}
+function fill(reading){for(const [s,el] of input)el.value=Number(reading[s].toFixed(6));}
+function typed(){
+  for(const [s,el] of input){
+    if(el.value==='' || !Number.isFinite(el.valueAsNumber) || (presets.active.includes(s)&&el.valueAsNumber<0) || (s==='Temperature[C]'&&(el.valueAsNumber<0||el.valueAsNumber>50))){
+      if(!presets.active.includes(s))el.closest('details').open=true;
+      el.reportValidity();throw Error(s==='Temperature[C]'?'Temperature must be between 0 and 50 °C.':`Enter a valid value for ${s}.`);
+    }
+  }
+  return Object.fromEntries([...input].map(([s,el])=>[s,el.valueAsNumber]));
+}
+function setOutputEmpty(){
+  $('stage').textContent='Waiting';$('stage').dataset.kind='none';
+  $('decision').textContent='No minute scored yet.';$('warn').hidden=true;
+  $('gate').textContent='The alarm gate uses combined Pre-fire and Fire scores.';
+  $('scores').replaceChildren();const li=document.createElement('li');li.className='muted';li.textContent='No decisions yet';$('history').replaceChildren(li);
+}
+async function baseline(rows){
+  ready=false;await request(`/devices/${device}/reset`,{});setOutputEmpty();
+  const cal=await request('/classify',{device_id:device,readings:rows.flatMap(r=>Array(60).fill(r))});
+  if(!cal.calibration_complete)throw Error('Calibration did not finish. Try resetting the sample baseline.');
+  ready=true;next=0;
+}
+function percent(v){return `${(100*v).toFixed(1)}%`;}
+function show(o,tag){
+  if(!o.decision_valid || o.decision_state!=='new_minute')throw Error('No complete minute was scored. Reset the baseline and try again.');
+  $('stage').textContent=o.stage;$('stage').dataset.kind=String(o.stage_id);
+  $('decision').textContent=`Minute ${o.decision_minute} · ${tag}`;
+  $('warn').hidden=!o.out_of_observed_range.length;
+  $('warn').textContent=o.out_of_observed_range.length?`Outside the observed training range: ${o.out_of_observed_range.join(', ')}. Treat this output with extra caution.`:'';
+  $('gate').textContent=`Combined alarm score ${percent(o.score)} · gate ${percent(o.thresholds.prefire_or_fire)}. Scores are model outputs, not physical risk.`;
+  $('scores').replaceChildren(...stages.map(s=>{
+    const outer=document.createElement('div');outer.className='row';
+    const label=document.createElement('span');label.textContent=s;
+    const bar=document.createElement('span');bar.className='bar';bar.setAttribute('aria-hidden','true');
+    const ink=document.createElement('i');ink.style.width=percent(o.stage_scores[s]);bar.append(ink);
+    const num=document.createElement('span');num.className='value small';num.textContent=percent(o.stage_scores[s]);
+    outer.append(label,bar,num);return outer;
+  }));
+  const li=document.createElement('li');li.textContent=`${o.decision_minute}. ${o.stage} · ${tag}`;
+  if($('history').firstElementChild?.classList.contains('muted'))$('history').replaceChildren();
+  $('history').prepend(li);while($('history').children.length>5)$('history').lastElementChild.remove();
+}
+async function score(reading,tag){
+  const r=await request('/classify',{device_id:device,readings:Array(60).fill(reading)});
+  show(r.results.at(-1),tag);
+}
+$('sensor-form').noValidate=true;
+$('sensor-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{await score(typed(),'manual input');status('Finished one illustrative minute.');});});
+$('pick').addEventListener('change',refresh);
+$('load').addEventListener('click',()=>{const r=presets?.replay[Number($('pick').value)-1];if(r){fill(r.reading);status('Values loaded. Run a demo minute or edit them first.');}});
+$('step').addEventListener('click',()=>run(async()=>{
+  const r=presets.replay[next];fill(r.reading);$('pick').value=String(next+1);
+  await score(Object.fromEntries([...input].map(([s,el])=>[s,el.valueAsNumber])),`replay ${next+1}: scripted ${r.stage}`);next++;
+  status(next>=presets.replay.length?'Replay complete. Reset the sample baseline to start again.':`Replay: ${next} of ${presets.replay.length} minutes. Start from reset for the original sequence.`);
+}));
+$('reset').addEventListener('click',()=>run(async()=>{await baseline(presets.calibration);fill(presets.replay[0].reading);$('pick').value='';status('Sample baseline ready.');}));
+$('custom').addEventListener('click',()=>run(async()=>{const r=typed();await baseline([r,r,r]);$('pick').value='';status('Custom baseline ready. Edit the readings before scoring the next minute.');}));
+(async()=>{try{
+  presets=await request('/demo/presets');fields();fill(presets.replay[0].reading);
+  await baseline(presets.calibration);status('Sample baseline ready.');
+}catch(e){status(e.message,true);}finally{busy=false;refresh();}})();
+</script>
+</body></html>
