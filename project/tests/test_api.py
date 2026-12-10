@@ -12,6 +12,32 @@ c=TestClient(app)
 assert c.get('/health').json()['status']=='ok'
 p=c.get('/demo/presets').json()
 r=p['replay'][0]['reading']
+# Browser JSON POST CORS: successful preflight and actual request return the
+# explicit local development origin, while an unlisted origin gets no grant.
+allowed_origin='http://localhost:3000'
+preflight=c.options('/api/predict',headers={
+    'Origin':allowed_origin,
+    'Access-Control-Request-Method':'POST',
+    'Access-Control-Request-Headers':'content-type',
+})
+assert preflight.status_code==200,preflight.text
+assert preflight.headers.get('access-control-allow-origin')==allowed_origin
+assert 'POST' in preflight.headers.get('access-control-allow-methods','')
+assert 'content-type' in preflight.headers.get('access-control-allow-headers','').lower()
+cors_call=c.post('/api/predict',json={**p['replay'][0]['reading'],'device_id':'cors-allowed'},headers={'Origin':allowed_origin})
+assert cors_call.status_code==200,cors_call.text
+assert cors_call.headers.get('access-control-allow-origin')==allowed_origin
+blocked_origin='https://not-allowed.example'
+blocked_preflight=c.options('/api/predict',headers={
+    'Origin':blocked_origin,
+    'Access-Control-Request-Method':'POST',
+    'Access-Control-Request-Headers':'content-type',
+})
+assert blocked_preflight.status_code==400,blocked_preflight.text
+assert 'access-control-allow-origin' not in blocked_preflight.headers
+blocked_call=c.post('/api/predict',json={**p['replay'][0]['reading'],'device_id':'cors-blocked'},headers={'Origin':blocked_origin})
+assert blocked_call.status_code==200,blocked_call.text
+assert 'access-control-allow-origin' not in blocked_call.headers
 neutral=[q for r0 in p['calibration'] for q in [r0]*60]
 assert c.get('/demo').status_code==200
 assert c.get('/regression').status_code==410

@@ -11,6 +11,7 @@ from typing import Any
 import joblib
 import numpy as np
 from fastapi import Body, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
 from .core import ACTIVE, CAL_MIN, IDX, MINUTE, SENSORS, STAGES, features, minute_median, stage_ids
@@ -23,6 +24,24 @@ CAL_ROWS = CAL_MIN * MINUTE
 EXCLUDED = [c for c in SENSORS if c not in ACTIVE] + ['UTC', 'CNT']
 DISCLAIMER = 'Academic demo trained on synthetic replays. Not a fire alarm or an estimate of time to fire.'
 app = FastAPI(title='Sniffy API',version='4.0.0',description=DISCLAIMER)
+DEFAULT_CORS_ORIGINS = (
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'http://127.0.0.1:3000',
+    'http://127.0.0.1:5173',
+)
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get('CORS_ALLOWED_ORIGINS', ','.join(DEFAULT_CORS_ORIGINS)).split(',')
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=['GET', 'POST', 'OPTIONS'],
+    allow_headers=['Content-Type'],
+)
 
 
 def _norm(key):
