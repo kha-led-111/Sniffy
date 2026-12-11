@@ -29,6 +29,9 @@ real-world detection. Fold-by-fold results are in `project/model/sniffy_metrics.
 ```text
 Sniffy/
 ├── requirements.txt                 pinned dependencies
+├── .gitignore                       ignores __pycache__, .venv and local files
+├── docs/
+│   └── sniffy-api-contract.pdf      endpoint contract for the front end and back end
 ├── smoke_detection_iot.csv          supplied source data, unchanged (62,630 rows)
 ├── data/
 │   └── sniffy_adapted.csv.gz        adapted dataset: real rows + labelled synthetic replays
