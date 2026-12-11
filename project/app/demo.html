@@ -35,7 +35,7 @@
 const $ = id => document.getElementById(id);
 const stages=['Safe','Elevated','Pre-fire','Fire'];
 const nice={'TVOC[ppb]':['TVOC','ppb'],'eCO2[ppm]':['eCO2','ppm'],'PM2.5':['PM2.5',''],'Temperature[C]':['Temperature','°C'],'Humidity[%]':['Humidity','%'],'Pressure[hPa]':['Pressure','hPa']};
-const device = 'defense-' + (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2));
+const device = 'demo-page'; // one stable device per page: a reload resets and reuses it instead of minting a new id
 let presets,ready=false,busy=true,next=0;
 const input=new Map();
 function status(s,error=false){$('status').textContent=s;$('status').classList.toggle('error',error);}
