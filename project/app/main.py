@@ -40,7 +40,7 @@ app.add_middleware(
     allow_origins=CORS_ALLOWED_ORIGINS,
     allow_credentials=False,
     allow_methods=['GET', 'POST', 'OPTIONS'],
-    allow_headers=['Content-Type'],
+    allow_headers=['*'],
 )
 
 
@@ -165,7 +165,7 @@ class Models:
             dev = self.devices.get(device_id)
             if dev is None:
                 if len(self.devices)>=DEVICE_MAX:
-                    raise HTTPException(429,'Local demo device limit reached; reset an unused device.')
+                    self.devices.pop(next(iter(self.devices)))
                 dev = self.devices[device_id] = Device()
             results = [dev.ingest(r,self.detector) for r in readings]
             return results,dev.info(device_id)
