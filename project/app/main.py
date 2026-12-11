@@ -162,11 +162,14 @@ class Models:
 
     def predict(self,device_id,readings):
         with self.lock:
-            dev = self.devices.get(device_id)
+            # Re-inserting on every call keeps dict order equal to recency, so the eviction
+            # below drops the device that has been quiet longest, not the oldest registration.
+            dev = self.devices.pop(device_id,None)
             if dev is None:
                 if len(self.devices)>=DEVICE_MAX:
                     self.devices.pop(next(iter(self.devices)))
-                dev = self.devices[device_id] = Device()
+                dev = Device()
+            self.devices[device_id] = dev
             results = [dev.ingest(r,self.detector) for r in readings]
             return results,dev.info(device_id)
 
