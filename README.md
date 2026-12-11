@@ -86,17 +86,20 @@ contains `app/`. Run one worker only; device state lives in memory.
 | GET | `/demo/presets` | calibration and replay minutes used by the demo |
 | GET | `/devices/{id}` | how many readings that device has seen |
 | POST | `/devices/{id}/reset` | drop a device's buffer and baseline |
-| POST/GET | `/regression`, `/api/predict-time` | **410 Gone** — seconds-to-fire is not served |
+| POST | `/regression`, `/api/predict-time` | **410 Gone** — seconds-to-fire is not served |
+| GET | `/regression` | **410 Gone** — same, kept for old links |
 | GET | `/docs` | interactive API docs |
 
 Seconds-to-fire was removed on purpose: neither the source file nor the replays provide verified ignition
 times, so the old regression model was predicting a label the data does not contain.
 
+`GET /api/predict-time` is not registered as a route, so it answers `405 Method Not Allowed`; only `POST` on that path returns the 410.
+
 ## Browser CORS contract
 
 The API allows browser origins from the comma-separated `CORS_ALLOWED_ORIGINS` environment variable. If unset, it allows these local development origins: `http://localhost:3000`, `http://localhost:5173`, `http://127.0.0.1:3000`, and `http://127.0.0.1:5173`. Whitespace around entries is ignored. Set the variable to the exact frontend origins for deployment, for example `CORS_ALLOWED_ORIGINS=https://frontend.example.com,https://admin.example.com`.
 
-Cross-origin `GET`, `POST`, and preflight `OPTIONS` requests are allowed, with the `Content-Type` header needed for JSON POST requests. Credentials are not enabled, and wildcard origins are not used. Requests from origins outside the configured list do not receive an `Access-Control-Allow-Origin` grant. This is a browser access policy, not API authentication.
+Cross-origin `GET`, `POST`, and preflight `OPTIONS` requests are allowed, and any request header is accepted (`allow_headers` is `*`), so a front end can send `Content-Type`, `X-Device-Id`, `Authorization` or any other header it needs. Credentials are not enabled, and wildcard origins are not used. Requests from origins outside the configured list do not receive an `Access-Control-Allow-Origin` grant. This is a browser access policy, not API authentication.
 
 ## Sending readings
 
